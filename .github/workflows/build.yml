@@ -1,7 +1,10 @@
 name: build-apk
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,3 +17,10 @@ jobs:
         with:
           name: GravadorWA-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish APK to apk branch
+        run: |
+          mkdir /tmp/out && cp app/build/outputs/apk/debug/app-debug.apk /tmp/out/GravadorWA.apk
+          cd /tmp/out && git init -q -b apk
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add GravadorWA.apk && git commit -qm "APK ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" apk
