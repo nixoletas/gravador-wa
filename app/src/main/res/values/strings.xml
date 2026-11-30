@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gravador WA</string>
+    <string name="a11y_desc">Detecta chamadas do WhatsApp e grava o áudio pelo microfone. Nenhum dado sai do aparelho.</string>
+</resources>
